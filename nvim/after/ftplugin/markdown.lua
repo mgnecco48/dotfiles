@@ -2,12 +2,13 @@ vim.opt_local.wrap = true -- Display long Markdown lines on multiple screen line
 vim.opt_local.linebreak = true -- Prefer wrapping at word boundaries instead of in the middle of words.
 vim.opt_local.breakindent = true -- Indent visually wrapped lines to match the start of the original line.
 vim.opt_local.breakindentopt = "list:-1,sbr" -- Align wrapped lines after list markers, with showbreak before the indent.
-vim.opt_local.formatoptions:remove({ "t", "a" }) -- Disable automatic hard-wrapping while typing.
+vim.opt_local.formatoptions:remove({ "a" })
+vim.opt_local.formatoptions:append({ "t" })
 vim.opt_local.spell = true -- Enable spell checking for Markdown buffers.
 vim.opt_local.scrolloff = 999 -- Keep the cursor vertically centered while scrolling.
 vim.opt_local.showbreak = "↪" -- Mark visually wrapped lines without changing the file contents.
 vim.opt_local.spelllang = { "en", "es" }
-vim.opt_local.textwidth = 120
+vim.opt_local.textwidth = 85
 ------------------------
 ---NOTEBOOK SPECIFIC ---
 ------------------------

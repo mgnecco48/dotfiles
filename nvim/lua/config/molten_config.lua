@@ -26,6 +26,44 @@ vim.keymap.set(
 vim.keymap.set("n", "<localleader>oh", ":MoltenHideOutput<CR>", { desc = "close output window", silent = true })
 vim.keymap.set("n", "<localleader>dc", ":MoltenDelete<CR>", { desc = "delete Molten cell", silent = true })
 
+vim.keymap.set("n", "<localleader>oe", function()
+  local source_win = vim.api.nvim_get_current_win()
+  vim.cmd("noautocmd MoltenEnterOutput")
+
+  local output_buf = vim.api.nvim_get_current_buf()
+  local output_lines = vim.api.nvim_buf_line_count(output_buf)
+  local output_win = vim.api.nvim_get_current_win()
+  if output_win == source_win then
+    return
+  end
+
+  local config = vim.api.nvim_win_get_config(output_win)
+  if config.relative == "" then
+    return
+  end
+
+  local width = math.floor(vim.o.columns * 0.9)
+  local display_height = math.floor(vim.o.lines)
+  local height = output_lines + 1
+
+  vim.api.nvim_win_set_config(output_win, {
+    relative = "editor",
+    anchor = "NW",
+    width = width,
+    height = height,
+    col = math.floor((vim.o.columns - width) / 2),
+    row = math.floor((display_height - height) / 2),
+    border = "rounded",
+    mouse = true,
+    style = "minimal",
+    title = "🌋",
+    title_pos = "center",
+  })
+  vim.opt.wrap = false
+  vim.opt_local.signcolumn = "yes"
+  vim.o.cursorline = true
+end, { desc = "Open centered Molten output" })
+
 -- Provide a command to create a blank new Python notebook
 -- note: the metadata is needed for Jupytext to understand how to parse the notebook.
 -- if you use another language than Python, you should change it in the template.

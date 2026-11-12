@@ -34,6 +34,12 @@ return {
     vim.keymap.set({ "x", "o" }, "ia", function()
       select.select_textobject("@parameter.inner", "textobjects")
     end, { desc = "select inside parameter" })
+    vim.keymap.set({ "x", "o" }, "il", function()
+      select.select_textobject("@code_cell.inner", "textobjects")
+    end, { desc = "select inside code cell" })
+    vim.keymap.set({ "x", "o" }, "al", function()
+      select.select_textobject("@code_cell.outer", "textobjects")
+    end, { desc = "select  around code cell" })
 
     local move = require("nvim-treesitter-textobjects.move")
     vim.keymap.set({ "n", "x", "o" }, "]f", function()

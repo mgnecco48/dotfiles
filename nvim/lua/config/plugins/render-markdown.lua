@@ -12,22 +12,23 @@ return {
       enabled = true,
       disabled_modes = { "n" },
     },
-
     heading = {
       border = false,
       width = "full",
       inline = true,
     },
-    dash = { width = 100 },
-    indent = { enabled = true, skip_heading = true },
+    dash = { width = 85 },
+    indent = { enabled = false },
     code = {
       sign = false,
       language_border = " ",
       language_left = "",
       language_right = "",
       width = "block",
+      min_width = 85,
       left_pad = 2,
       right_pad = 2,
+      border = "none",
     },
     checkbox = {
       checked = { scope_highlight = "@markup.strikethrough" },

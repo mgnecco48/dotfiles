@@ -58,8 +58,12 @@ return {
           RenderMarkdownH6Bg = { bg = "none", fg = colors.bright_white, bold = true },
           RenderMarkdownTableHead = { fg = frame_ui, bold = true },
           RenderMarkdownTableRow = { fg = colors.bright_white, bold = true },
+          RenderMarkdownCode = { bg = "#144444" },
 
+          -- Titles for windows
           Title = { fg = colors.bright_white },
+          SnacksTitle = { fg = colors.bright_white },
+          FloatTitle = { bg = "none", fg = colors.bright_white },
         },
       })
       vim.cmd("colorscheme gruvbox")
