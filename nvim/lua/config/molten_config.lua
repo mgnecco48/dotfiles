@@ -26,6 +26,8 @@ vim.keymap.set(
 vim.keymap.set("n", "<localleader>oh", ":MoltenHideOutput<CR>", { desc = "close output window", silent = true })
 vim.keymap.set("n", "<localleader>dc", ":MoltenDelete<CR>", { desc = "delete Molten cell", silent = true })
 
+vim.keymap.set("n", "<localleader>oi", ":MoltenImagePopup<CR>", { desc = "open image in pop-up window", silent = true })
+
 vim.keymap.set("n", "<localleader>oe", function()
   local source_win = vim.api.nvim_get_current_win()
   vim.cmd("noautocmd MoltenEnterOutput")
